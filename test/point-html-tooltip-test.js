@@ -55,6 +55,23 @@ vows.describe('PointHTMLTooltip optional targets').addBatch({
         'still opens a supplied URL': function() {
             assert.deepEqual(click(['https://example.com'], 0),
                              [['https://example.com', '_blank']]);
+        },
+        'uses the target for the clicked point in a mixed list': function() {
+            var targets = ['https://example.com/first', null,
+                           'https://example.com/third'];
+            assert.deepEqual(click(targets, 0),
+                             [['https://example.com/first', '_blank']]);
+            assert.deepEqual(click(targets, 1), []);
+            assert.deepEqual(click(targets, 2),
+                             [['https://example.com/third', '_blank']]);
+            assert.deepEqual(click(targets, 3), []);
+        },
+        'does not open a URL for a sparse array entry': function() {
+            var targets = [];
+            targets[2] = 'https://example.com/third';
+            assert.deepEqual(click(targets, 1), []);
+            assert.deepEqual(click(targets, 2),
+                             [['https://example.com/third', '_blank']]);
         }
     }
 }).export(module);
