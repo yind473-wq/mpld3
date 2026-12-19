@@ -288,8 +288,10 @@ class PointHTMLTooltip(PluginBase):
         The figure element to apply the tooltip to
     labels : list
         The labels for each point in points, as strings of unescaped HTML.
-    targets : list
-        The urls that each point will open when clicked.
+    targets : list, optional
+        The URLs to open when individual points are clicked. If omitted or
+        None, the tooltip is hover-only. A None or missing entry leaves
+        the corresponding point without a click-through URL.
     hoffset, voffset : integer, optional
         The number of pixels to offset the tooltip text.  Default is
         hoffset = 0, voffset = 10
